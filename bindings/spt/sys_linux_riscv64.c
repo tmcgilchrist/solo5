@@ -41,6 +41,7 @@
 #define SYS_timerfd_settime 86
 #define SYS_exit_group      94
 #define SYS_clock_gettime   113
+#define SYS_getrandom       278
 
 long sys_read(long fd, void *buf, long size)
 {
@@ -48,6 +49,21 @@ long sys_read(long fd, void *buf, long size)
     register long a0 __asm__("a0") = fd;
     register long a1 __asm__("a1") = (long)buf;
     register long a2 __asm__("a2") = size;
+
+    __asm__ __volatile__("ecall"
+                         : "+r"(a0)
+                         : "r"(a7), "r"(a1), "r"(a2)
+                         : "memory");
+
+    return a0;
+}
+
+long sys_getrandom(void *buf, long size, long flags)
+{
+    register long a7 __asm__("a7") = SYS_getrandom;
+    register long a0 __asm__("a0") = (long)buf;
+    register long a1 __asm__("a1") = size;
+    register long a2 __asm__("a2") = flags;
 
     __asm__ __volatile__("ecall"
                          : "+r"(a0)

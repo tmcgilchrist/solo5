@@ -368,4 +368,39 @@ solo5_result_t solo5_block_write(solo5_handle_t handle, solo5_off_t offset,
 solo5_result_t solo5_block_read(solo5_handle_t handle, solo5_off_t offset,
                                 uint8_t *buf, size_t size);
 
+/*
+ * Entropy.
+ *
+ * An entropy device supplies random bytes from a source chosen by the tender
+ * or host (for example getentropy(3) on the host). It may be read any number
+ * of times, so that the unikernel can reseed its random number generator
+ * periodically, not only at startup.
+ */
+
+/*
+ * The maximum number of bytes that may be requested in a single call to
+ * solo5_entropy_read().
+ */
+#define SOLO5_ENTROPY_MAX 256
+
+/*
+ * Acquires a handle to the entropy device declared as (name) in the
+ * application manifest. The returned handle is stored in (*handle). This
+ * function may only be called once for each device (name). Subsequent calls
+ * will return SOLO5_R_EINVAL.
+ */
+solo5_result_t solo5_entropy_acquire(const char *name, solo5_handle_t *handle);
+
+/*
+ * Fills the buffer (*buf) of (size) bytes with random bytes from the entropy
+ * device identified by (handle). The buffer is either filled in its entirety
+ * or the call fails ("short reads" are not possible).
+ *
+ * If (size) is greater than SOLO5_ENTROPY_MAX, SOLO5_R_EINVAL is returned.
+ * If the host source fails, SOLO5_R_EUNSPEC is returned and the contents of
+ * (*buf) are unspecified.
+ */
+solo5_result_t solo5_entropy_read(solo5_handle_t handle, uint8_t *buf,
+                                  size_t size);
+
 #endif

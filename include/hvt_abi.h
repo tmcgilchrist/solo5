@@ -231,6 +231,7 @@ enum hvt_hypercall {
     HVT_HYPERCALL_NET_WRITE,
     HVT_HYPERCALL_NET_READ,
     HVT_HYPERCALL_HALT,
+    HVT_HYPERCALL_ENTROPY_READ,
     HVT_HYPERCALL_MAX
 };
 
@@ -295,6 +296,17 @@ struct hvt_hc_net_read {
     HVT_GUEST_PTR(void *) data;
 
     /* IN/OUT */
+    size_t len;
+
+    /* OUT */
+    int ret;
+};
+
+/* HVT_HYPERCALL_ENTROPY_READ */
+struct hvt_hc_entropy_read {
+    /* IN */
+    uint64_t handle;
+    HVT_GUEST_PTR(void *) data;
     size_t len;
 
     /* OUT */

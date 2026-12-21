@@ -115,8 +115,8 @@ of the device, eg. `frontend` for a network or `storage` for a block device.
 _NAME_ must be composed of alphanumeric characters only, and within 1..67
 characters in length.
 
-_TYPE_ is the type of device being declared, currently `BLOCK_BASIC` or
-`NET_BASIC`.
+_TYPE_ is the type of device being declared, currently `BLOCK_BASIC`,
+`NET_BASIC` or `ENTROPY_BASIC`.
 
 Note that there is a maximum limit of 63 user-specified devices in the manifest.
 

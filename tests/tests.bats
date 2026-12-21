@@ -622,6 +622,36 @@ tap_reup() {
   [ "$status" = 1 ] && [[ "$output" == *"Block size must be a multiple of 2 greater than or equal 512"* ]]
 }
 
+@test "entropy hvt" {
+  hvt_run --entropy:rng=host -- test_entropy/test_entropy.hvt
+  expect_success
+}
+
+@test "entropy unknown source hvt" {
+  hvt_run --entropy:rng=urandom -- test_entropy/test_entropy.hvt
+  [ "$status" -eq 1 ] && [[ "$output" == *"Unknown entropy source 'urandom'"* ]]
+}
+
+@test "entropy not attached hvt" {
+  hvt_run -- test_entropy/test_entropy.hvt
+  [ "$status" -eq 1 ] && [[ "$output" == *"declared but not attached"* ]]
+}
+
+@test "entropy spt" {
+  spt_run --entropy:rng=host -- test_entropy/test_entropy.spt
+  expect_success
+}
+
+@test "entropy unknown source spt" {
+  spt_run --entropy:rng=urandom -- test_entropy/test_entropy.spt
+  [ "$status" -eq 1 ] && [[ "$output" == *"Unknown entropy source 'urandom'"* ]]
+}
+
+@test "entropy not attached spt" {
+  spt_run -- test_entropy/test_entropy.spt
+  [ "$status" -eq 1 ] && [[ "$output" == *"declared but not attached"* ]]
+}
+
 @test "net hvt" {
   skip_unless_root
 

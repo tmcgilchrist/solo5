@@ -69,7 +69,7 @@ ifdef CONFIG_HVT_TENDER
 
 hvt_SRCS := hvt/hvt_boot_info.c hvt/hvt_core.c hvt/hvt_main.c \
     hvt/hvt_cpu_$(CONFIG_HOST_ARCH).c
-hvt_MODULES ?= blk net
+hvt_MODULES ?= blk net entropy
 
 ifeq ($(CONFIG_HOST), Linux)
     hvt_SRCS += hvt/hvt_kvm.c hvt/hvt_kvm_$(CONFIG_HOST_ARCH).c \
@@ -135,7 +135,7 @@ HOSTCFLAGS += $(CONFIG_SPT_TENDER_LIBSECCOMP_CFLAGS)
 HOSTLDLIBS += $(CONFIG_SPT_TENDER_LIBSECCOMP_LDLIBS)
 
 spt_SRCS := spt/spt_main.c spt/spt_core.c spt/spt_launch_$(CONFIG_HOST_ARCH).S \
-    spt/spt_module_net.c spt/spt_module_block.c
+    spt/spt_module_net.c spt/spt_module_block.c spt/spt_module_entropy.c
 
 spt_OBJS := $(patsubst %.c,%.o,$(patsubst %.S,%.o,$(spt_SRCS)))
 

@@ -37,6 +37,7 @@ long sys_read(long fd, void *buf, long size);
 long sys_write(long fd, const void *buf, long size);
 long sys_pread64(long fd, void *buf, long size, long pos);
 long sys_pwrite64(long fd, const void *buf, long size, long pos);
+long sys_getrandom(void *buf, long size, long flags);
 
 void sys_exit_group(long status) __attribute__((noreturn));
 
@@ -85,5 +86,6 @@ long sys_arch_prctl(long code, long addr);
 
 void block_init(struct spt_boot_info *arg);
 void net_init(struct spt_boot_info *arg);
+void entropy_init(struct spt_boot_info *arg);
 
 #endif /* __SPT_BINDINGS_H__ */

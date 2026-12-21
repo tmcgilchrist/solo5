@@ -73,6 +73,7 @@ int mft_validate(const struct mft *mft, size_t mft_size)
         /* Ensure .type is well-known */
         if (!(mft->e[i].type == MFT_DEV_BLOCK_BASIC ||
               mft->e[i].type == MFT_DEV_NET_BASIC ||
+              mft->e[i].type == MFT_DEV_ENTROPY_BASIC ||
               (i == 0 && mft->e[i].type == MFT_RESERVED_FIRST)))
             return -1;
         /*
@@ -132,6 +133,8 @@ const char *mft_type_to_string(mft_type_t type)
         return "BLOCK_BASIC";
     case MFT_DEV_NET_BASIC:
         return "NET_BASIC";
+    case MFT_DEV_ENTROPY_BASIC:
+        return "ENTROPY_BASIC";
     case MFT_RESERVED_FIRST:
         return "RESERVED_FIRST";
     default:

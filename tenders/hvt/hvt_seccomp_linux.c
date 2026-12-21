@@ -42,6 +42,7 @@
 #include <linux/seccomp.h>
 
 #include "hvt.h"
+#include "solo5.h"
 
 static inline int _memfd_create(const char *name, unsigned int flags)
 {
@@ -89,6 +90,13 @@ void hvt_seccomp_apply(void)
         if (rc != 0)
             errx(1, "seccomp_rule_add() failed: %s", strerror(-rc));
     }
+
+    /* entropy read hypercall, getentropy(3) */
+    rc = seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(getrandom), 2,
+                          SCMP_A1(SCMP_CMP_LE, SOLO5_ENTROPY_MAX),
+                          SCMP_A2(SCMP_CMP_EQ, 0));
+    if (rc != 0)
+        errx(1, "seccomp_rule_add(getrandom) failed: %s", strerror(-rc));
 
     /* memfd install: clean libseccomp up before arming the filter. */
     int bpf_fd = _memfd_create("hvt_bpf_filter", 0);

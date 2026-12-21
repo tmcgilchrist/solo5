@@ -45,6 +45,7 @@
 typedef enum mft_type {
     MFT_DEV_BLOCK_BASIC = 1,
     MFT_DEV_NET_BASIC,
+    MFT_DEV_ENTROPY_BASIC,
     MFT_RESERVED_FIRST = (1U << 30)
 } mft_type_t;
 

@@ -61,3 +61,14 @@ solo5_result_t solo5_block_read(solo5_handle_t handle, solo5_off_t offset,
 {
     return SOLO5_R_EUNSPEC;
 }
+
+solo5_result_t solo5_entropy_acquire(const char *name, solo5_handle_t *handle)
+{
+    return SOLO5_R_EUNSPEC;
+}
+
+solo5_result_t solo5_entropy_read(solo5_handle_t handle, uint8_t *buf,
+                                  size_t size)
+{
+    return SOLO5_R_EUNSPEC;
+}
